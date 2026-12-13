@@ -30,11 +30,9 @@ public class Member {
     @Embedded
     private ContactInfo contactInfo;
 
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "membership_id", nullable = false)
     private Membership membership;
-
 
     protected Member() {}
 
@@ -45,9 +43,18 @@ public class Member {
         this.contactInfo = contactInfo;
     }
 
+    public Member(String firstName, String lastName, LocalDate joinDate, ContactInfo contactInfo, Membership membership) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.joinDate = joinDate;
+        this.contactInfo = contactInfo;
+        this.membership = membership;
+    }
+
     public Long getId() { return id; }
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }
     public LocalDate getJoinDate() { return joinDate; }
     public ContactInfo getContactInfo() { return contactInfo; }
+    public Membership getMembership() { return membership; }
 }
