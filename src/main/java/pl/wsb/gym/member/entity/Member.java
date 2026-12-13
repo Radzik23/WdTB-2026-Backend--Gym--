@@ -50,4 +50,5 @@ public class Member {
     public String getLastName() { return lastName; }
     public LocalDate getJoinDate() { return joinDate; }
     public ContactInfo getContactInfo() { return contactInfo; }
+    public Membership getMembership() { return membership; }
 }
