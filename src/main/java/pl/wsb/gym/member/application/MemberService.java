@@ -3,6 +3,7 @@ package pl.wsb.gym.member.application;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.gym.member.dto.MemberResponseDTO;
+import pl.wsb.gym.member.dto.MembershipStatsResponseDTO;
 import pl.wsb.gym.member.dto.NewMemberRequestDTO;
 import pl.wsb.gym.member.entity.Member;
 import pl.wsb.gym.member.repository.MemberRepository;
@@ -29,6 +30,16 @@ public class MemberService {
                 .toList();
     }
 
+    public MemberResponseDTO byId(Long id) {
+        return MemberResponseDTO.from(find(id));
+    }
+
+    public List<MembershipStatsResponseDTO> membershipStats() {
+        return members.membershipStats().stream()
+                .map(MembershipStatsResponseDTO::from)
+                .toList();
+    }
+
     @Transactional
     public MemberResponseDTO create(NewMemberRequestDTO request) {
         Membership membership = memberships.findById(request.getMembershipId())
@@ -42,5 +53,10 @@ public class MemberService {
                 membership
         ));
         return MemberResponseDTO.from(saved);
+    }
+
+    private Member find(Long id) {
+        return members.findById(id)
+                .orElseThrow(() -> new MemberNotFoundException(id));
     }
 }
